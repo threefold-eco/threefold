@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "English Regional Variant Rules",
+  "description": "Spelling and vocabulary rules distinguishing UK (en-GB), Australian (en-AU), Canadian (en-CA), and Indian (en-IN) English from US English (en-US).",
+  "rules": [
+    {
+      "id": "VAR-EN-COMMONWEALTH-COLOR",
+      "name": "US spelling 'color' in Commonwealth and Canadian English",
+      "description": "In UK, Australian, Indian, and Canadian English, 'colour' is standard. 'Color' is the American English spelling.",
+      "severity": "warn",
+      "appliesTo": ["en-GB", "en-AU", "en-IN", "en-CA"],
+      "pattern": "\\b(color|colors|colorful|colored)\\b",
+      "flags": "i",
+      "message": "Spelling '{match}' is American English (en-US). In Commonwealth and Canadian English (en-GB, en-AU, en-IN, en-CA), use 'colour'.",
+      "suggestion": "Replace with 'colour'.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/color"
+    },
+    {
+      "id": "VAR-EN-COMMONWEALTH-FAVORITE",
+      "name": "US spelling 'favorite' in Commonwealth and Canadian English",
+      "description": "In UK, Australian, Indian, and Canadian English, 'favourite' is standard. 'Favorite' is the American English spelling.",
+      "severity": "warn",
+      "appliesTo": ["en-GB", "en-AU", "en-IN", "en-CA"],
+      "pattern": "\\b(favorite|favorites)\\b",
+      "flags": "i",
+      "message": "Spelling '{match}' is American English (en-US). In Commonwealth and Canadian English (en-GB, en-AU, en-IN, en-CA), use 'favourite'.",
+      "suggestion": "Replace with 'favourite'.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/favorite"
+    },
+    {
+      "id": "VAR-EN-COMMONWEALTH-CENTER",
+      "name": "US spelling 'center' in Commonwealth and Canadian English",
+      "description": "In UK, Australian, Indian, and Canadian English, 'centre' is standard. 'Center' is the American English spelling.",
+      "severity": "warn",
+      "appliesTo": ["en-GB", "en-AU", "en-IN", "en-CA"],
+      "pattern": "\\b(center|centers|centered)\\b",
+      "flags": "i",
+      "message": "Spelling '{match}' is American English (en-US). In Commonwealth and Canadian English (en-GB, en-AU, en-IN, en-CA), use 'centre'.",
+      "suggestion": "Replace with 'centre'.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/center"
+    },
+    {
+      "id": "VAR-EN-GB-PROGRAMME",
+      "name": "US spelling 'program' for non-computing initiatives",
+      "description": "In British, Australian, and Indian English, initiatives, loyalty schemes, and broadcast schedules use 'programme'. 'Program' is reserved for computer code/software.",
+      "severity": "warn",
+      "appliesTo": ["en-GB", "en-AU", "en-IN"],
+      "pattern": "\\b(loyalty program|training program|partner program|affiliate program|referral program|rewards program)\\b",
+      "flags": "i",
+      "message": "Term '{match}' uses the US spelling 'program' for an initiative or schedule. In UK, Australian, and Indian English, use 'programme'.",
+      "suggestion": "Replace with 'programme'.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/programme"
+    },
+    {
+      "id": "VAR-EN-US-SPELLING-COLOUR",
+      "name": "British spelling 'colour' in US English",
+      "description": "In American English (en-US), 'color' is standard. 'Colour' is British/Commonwealth spelling.",
+      "severity": "warn",
+      "appliesTo": ["en-US"],
+      "pattern": "\\b(colour|colours|colourful|coloured)\\b",
+      "flags": "i",
+      "message": "Spelling '{match}' is British/Commonwealth English. In American English (en-US), use 'color'.",
+      "suggestion": "Replace with 'color'.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/color"
+    },
+    {
+      "id": "VAR-EN-US-SPELLING-FAVOURITE",
+      "name": "British spelling 'favourite' in US English",
+      "description": "In American English (en-US), 'favorite' is standard. 'Favourite' is British/Commonwealth spelling.",
+      "severity": "warn",
+      "appliesTo": ["en-US"],
+      "pattern": "\\b(favourite|favourites)\\b",
+      "flags": "i",
+      "message": "Spelling '{match}' is British/Commonwealth English. In American English (en-US), use 'favorite'.",
+      "suggestion": "Replace with 'favorite'.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/favorite"
+    },
+    {
+      "id": "VAR-EN-US-SPELLING-CENTRE",
+      "name": "British spelling 'centre' in US English",
+      "description": "In American English (en-US), 'center' is standard. 'Centre' is British/Commonwealth spelling.",
+      "severity": "warn",
+      "appliesTo": ["en-US"],
+      "pattern": "\\b(centre|centres|centred)\\b",
+      "flags": "i",
+      "message": "Spelling '{match}' is British/Commonwealth English. In American English (en-US), use 'center'.",
+      "suggestion": "Replace with 'center'.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/center"
+    },
+    {
+      "id": "VAR-EN-US-SPELLING-PROGRAMME",
+      "name": "British spelling 'programme' in US English",
+      "description": "In American English (en-US), 'program' is used for all contexts. 'Programme' is British spelling.",
+      "severity": "warn",
+      "appliesTo": ["en-US"],
+      "pattern": "\\b(programme|programmes)\\b",
+      "flags": "i",
+      "message": "Spelling '{match}' is British English. In American English (en-US), use 'program'.",
+      "suggestion": "Replace with 'program'.",
+      "source": "https://dictionary.cambridge.org/dictionary/english/programme"
+    }
+  ]
+}

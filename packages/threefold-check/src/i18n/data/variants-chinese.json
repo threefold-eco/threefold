@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "Chinese Regional Variant Rules",
+  "description": "Orthographic (Simplified vs Traditional) and vocabulary rules distinguishing zh-TW (Taiwan Traditional) and zh-HK (Hong Kong Traditional) from mainland Chinese usage.",
+  "rules": [
+    {
+      "id": "VAR-ZH-SIMPLIFIED-CHAR",
+      "name": "Simplified Chinese character in Traditional copy",
+      "description": "In Traditional Chinese (zh-TW, zh-HK), Simplified-only character forms are not used. Use the standard Traditional (正體/繁體) characters.",
+      "severity": "warn",
+      "appliesTo": ["zh-TW", "zh-HK"],
+      "pattern": "[这们时说会对发应为开关载软网让带请进选与从动现统设备]",
+      "flags": "u",
+      "message": "Found Simplified Chinese character '{match}'. In Traditional Chinese (zh-TW, zh-HK), use the standard Traditional character.",
+      "suggestion": "Replace with the corresponding Traditional Chinese character.",
+      "source": "https://language.moe.gov.tw/material/info?m=9fe3ff5a-5a8c-4817-9e60-6337dd55a509"
+    },
+    {
+      "id": "VAR-ZH-TW-VOCAB-SOFTWARE",
+      "name": "Mainland term '軟件'/'软件' in Taiwan",
+      "description": "In Taiwan (zh-TW), computer software is '軟體'. The term '軟件' (or simplified '软件') is mainland Chinese usage.",
+      "severity": "warn",
+      "appliesTo": ["zh-TW", "zh-HK"],
+      "pattern": "(軟件|软件)",
+      "flags": "u",
+      "message": "Term '{match}' is mainland Chinese usage. In Taiwan (zh-TW), use '軟體'.",
+      "suggestion": "Replace with '軟體'.",
+      "source": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=136885"
+    },
+    {
+      "id": "VAR-ZH-TW-VOCAB-NETWORK",
+      "name": "Mainland term '網絡'/'网络' in Taiwan",
+      "description": "In Taiwan (zh-TW), computer network/internet is '網路'. '網絡' (or simplified '网络') is mainland/HK usage.",
+      "severity": "warn",
+      "appliesTo": ["zh-TW", "zh-HK"],
+      "pattern": "(網絡|网络)",
+      "flags": "u",
+      "message": "Term '{match}' is mainland/HK usage. In Taiwan (zh-TW), use '網路'.",
+      "suggestion": "Replace with '網路'.",
+      "source": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=162741"
+    },
+    {
+      "id": "VAR-ZH-TW-VOCAB-VIDEO",
+      "name": "Mainland term '視頻'/'视频' in Taiwan",
+      "description": "In Taiwan (zh-TW), video content is '影片'. '視頻' (or simplified '视频') is mainland Chinese usage.",
+      "severity": "warn",
+      "appliesTo": ["zh-TW", "zh-HK"],
+      "pattern": "(視頻|视频)",
+      "flags": "u",
+      "message": "Term '{match}' is mainland Chinese usage. In Taiwan (zh-TW), use '影片' (or '視訊' for video calls).",
+      "suggestion": "Replace with '影片'.",
+      "source": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=158289"
+    },
+    {
+      "id": "VAR-ZH-TW-VOCAB-INFO",
+      "name": "Mainland term '信息' in Taiwan",
+      "description": "In Taiwan (zh-TW), information is '資訊' and text messages are '訊息'. '信息' is mainland Chinese usage.",
+      "severity": "warn",
+      "appliesTo": ["zh-TW", "zh-HK"],
+      "pattern": "(信息)",
+      "flags": "u",
+      "message": "Term '{match}' is mainland Chinese usage. In Taiwan (zh-TW), use '資訊' (information) or '訊息' (messages).",
+      "suggestion": "Replace with '資訊' or '訊息'.",
+      "source": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=137246"
+    }
+  ]
+}

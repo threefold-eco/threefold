@@ -1,0 +1,17 @@
+{
+  "name": "threefold-marketplace",
+  "owner": {
+    "name": "threefold",
+    "email": "info@threefold.eco"
+  },
+  "metadata": {
+    "description": "Cross-market app intelligence across Brand (storefronts), Organic (creators & social), and Paid (ad libraries) pillars."
+  },
+  "plugins": [
+    {
+      "name": "threefold",
+      "source": "./plugins/claude-code",
+      "description": "Cross-market app intelligence across Brand (storefronts), Organic (creators & social), and Paid (ad libraries) pillars."
+    }
+  ]
+}

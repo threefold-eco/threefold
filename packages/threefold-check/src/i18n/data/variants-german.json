@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "German Regional Variant Rules",
+  "description": "Orthographic and vocabulary rules distinguishing de-CH (Swiss German), de-AT (Austrian German), and de-DE (Standard German in Germany).",
+  "rules": [
+    {
+      "id": "VAR-DE-CH-ESZETT",
+      "name": "Eszett (ß) in Swiss German",
+      "description": "In Switzerland (de-CH), the letter ß is not used; 'ss' is written in all positions according to the Swiss Federal Chancellery writing guidelines (Schreibweisungen).",
+      "severity": "warn",
+      "appliesTo": ["de-CH"],
+      "pattern": "ß",
+      "flags": "u",
+      "message": "The character 'ß' is not used in Swiss German (de-CH). Replace with 'ss'.",
+      "suggestion": "Replace 'ß' with 'ss'.",
+      "source": "https://www.bk.admin.ch/bk/de/home/dokumentation/sprachen/hilfsmittel-textredaktion/schreibweisungen.html"
+    },
+    {
+      "id": "VAR-DE-AT-JANUAR",
+      "name": "German 'Januar' in Austria",
+      "description": "In Austrian German (de-AT), 'Jänner' is standard for the first month of the year. 'Januar' is standard in Germany.",
+      "severity": "warn",
+      "appliesTo": ["de-AT"],
+      "pattern": "\\b(Januar|Januars)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is standard in Germany. In Austria (de-AT), use 'Jänner'.",
+      "suggestion": "Replace with 'Jänner'.",
+      "source": "https://www.duden.de/rechtschreibung/Jaenner"
+    },
+    {
+      "id": "VAR-DE-DE-JAENNER",
+      "name": "Austrian 'Jänner' in Germany",
+      "description": "In Germany (de-DE), 'Januar' is standard. 'Jänner' is an Austrian regionalism.",
+      "severity": "warn",
+      "appliesTo": ["de-DE"],
+      "pattern": "\\b(Jänner|Jänners)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is Austrian German (de-AT). In Germany (de-DE), use 'Januar'.",
+      "suggestion": "Replace with 'Januar'.",
+      "source": "https://www.duden.de/rechtschreibung/Januar"
+    },
+    {
+      "id": "VAR-DE-DE-HEUER",
+      "name": "Austrian 'heuer' in Germany",
+      "description": "In Germany (de-DE), 'heuer' (meaning this year) is considered regional or archaic. Standard German uses 'dieses Jahr' or 'in diesem Jahr'.",
+      "severity": "warn",
+      "appliesTo": ["de-DE"],
+      "pattern": "\\b(heuer|heurigen|heurige|heuriges)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is an Austrian regionalism. In Germany (de-DE), use 'dieses Jahr' or 'in diesem Jahr'.",
+      "suggestion": "Replace with 'dieses Jahr' or 'in diesem Jahr'.",
+      "source": "https://www.duden.de/rechtschreibung/heuer"
+    }
+  ]
+}

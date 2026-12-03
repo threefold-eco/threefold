@@ -1,0 +1,310 @@
+{
+  "generated_at": "2026-12-03T01:56:17.473Z",
+  "benchmark_mode": "offline-seeded",
+  "live_repo_adjudication": "pending (network + human review required per docs/open-source.md Gate 1)",
+  "min_positives_required": 30,
+  "min_negatives_required": 30,
+  "threshold": 0.9,
+  "checks": {
+    "CHK-CORE-001": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 45,
+      "fp": 0,
+      "fn": 0,
+      "tn": 46
+    },
+    "CHK-CORE-002": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 33,
+      "fp": 0,
+      "fn": 0,
+      "tn": 34
+    },
+    "CHK-CORE-003": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 32,
+      "fp": 0,
+      "fn": 0,
+      "tn": 33
+    },
+    "CHK-CORE-004": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 38,
+      "fp": 0,
+      "fn": 0,
+      "tn": 35
+    },
+    "CHK-CORE-005": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 33,
+      "fp": 0,
+      "fn": 0,
+      "tn": 33
+    },
+    "CHK-CORE-008": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-CORE-009": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 35,
+      "fp": 0,
+      "fn": 0,
+      "tn": 43
+    },
+    "CHK-CORE-010": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 34,
+      "fp": 0,
+      "fn": 0,
+      "tn": 37
+    },
+    "CHK-IOS-001": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-IOS-002": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-IOS-003": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 34,
+      "fp": 0,
+      "fn": 0,
+      "tn": 34
+    },
+    "CHK-IOS-004": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-AND-001": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-AND-002": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 33
+    },
+    "CHK-AND-003": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-AND-004": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-WEB-001": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-WEB-002": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 39,
+      "fp": 0,
+      "fn": 0,
+      "tn": 44
+    },
+    "CHK-WEB-003": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-WEB-004": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 61,
+      "fp": 0,
+      "fn": 0,
+      "tn": 43
+    },
+    "CHK-WEB-005": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-FLT-001": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-FLT-002": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-RN-001": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-STORE-LIMITS": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-STORE-SCREENSHOTS": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-STORE-KEYWORDS": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 32,
+      "fp": 0,
+      "fn": 0,
+      "tn": 34
+    },
+    "CHK-SHOP-001": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 33,
+      "fp": 0,
+      "fn": 0,
+      "tn": 32
+    },
+    "CHK-SHOP-002": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 33,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-SHOP-003": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-VAR-SPANISH": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 34,
+      "fp": 0,
+      "fn": 0,
+      "tn": 36
+    },
+    "CHK-RUN-WEB01": {
+      "status": "not measured: runtime/browser not run offline",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    },
+    "CHK-RUN-IOS01": {
+      "status": "not measured: no simulator/emulator",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    },
+    "CHK-RUN-AND01": {
+      "status": "not measured: no simulator/emulator",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    }
+  }
+}

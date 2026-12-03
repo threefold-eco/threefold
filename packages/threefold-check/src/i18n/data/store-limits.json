@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "Storefront Listing Field Limits",
+  "stores": {
+    "ios": {
+      "name": "Apple App Store (App Store Connect)",
+      "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/",
+      "fields": {
+        "name": {
+          "max": 30,
+          "unit": "chars",
+          "description": "App Name (max 30 characters)"
+        },
+        "subtitle": {
+          "max": 30,
+          "unit": "chars",
+          "description": "Subtitle (max 30 characters / UTF-16 code units)"
+        },
+        "keywords": {
+          "max": 100,
+          "unit": "code_points",
+          "description": "Keywords (max 100 NFC-normalized Unicode code points)"
+        },
+        "promo": {
+          "max": 170,
+          "unit": "chars",
+          "description": "Promotional Text (max 170 characters)"
+        },
+        "description": {
+          "max": 4000,
+          "unit": "chars",
+          "description": "Full Description (max 4,000 characters)"
+        },
+        "whats_new": {
+          "max": 4000,
+          "unit": "chars",
+          "description": "What's New / Version Release Notes (max 4,000 characters)"
+        }
+        ,
+        "iap_display_name": {
+          "max": 30,
+          "unit": "chars",
+          "description": "In-App Purchase display name (max 30 characters)"
+        },
+        "iap_description": {
+          "max": 45,
+          "unit": "chars",
+          "description": "In-App Purchase description (max 45 characters)"
+        }
+      }
+    },
+    "play": {
+      "name": "Google Play (Play Console)",
+      "source": "https://support.google.com/googleplay/android-developer/answer/13393723",
+      "fields": {
+        "title": {
+          "max": 30,
+          "unit": "chars",
+          "description": "App Title (max 30 characters)"
+        },
+        "short_description": {
+          "max": 80,
+          "unit": "chars",
+          "description": "Short Description (max 80 characters)"
+        },
+        "full_description": {
+          "max": 4000,
+          "unit": "chars",
+          "description": "Full Description (max 4,000 characters)"
+        }
+      }
+    }
+  }
+}

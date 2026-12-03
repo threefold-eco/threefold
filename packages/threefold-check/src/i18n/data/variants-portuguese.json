@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "Portuguese Regional Variant Rules",
+  "description": "Linguistic, grammatical, and vocabulary rules distinguishing pt-PT (European Portuguese) and pt-BR (Brazilian Portuguese).",
+  "rules": [
+    {
+      "id": "VAR-PT-VOCAB-ECRA",
+      "name": "Term 'ecrã' in Brazil",
+      "description": "In Brazil (pt-BR), 'tela' is the standard term for digital/display screens. 'Ecrã' is European Portuguese.",
+      "severity": "warn",
+      "appliesTo": ["pt-BR"],
+      "pattern": "\\b(ecrã|ecrãs)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is European Portuguese (pt-PT). In Brazil (pt-BR), use 'tela'.",
+      "suggestion": "Replace with 'tela'.",
+      "source": "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/ecra/186"
+    },
+    {
+      "id": "VAR-PT-VOCAB-TELA",
+      "name": "Term 'tela' vs 'ecrã' in Portugal",
+      "description": "In European Portuguese (pt-PT), 'ecrã' is standard for digital/device screens. 'Tela' refers to artistic canvas or fabric.",
+      "severity": "warn",
+      "appliesTo": ["pt-PT"],
+      "pattern": "\\b(tela|telas)\\b",
+      "flags": "i",
+      "message": "Term '{match}' for screen is Brazilian Portuguese (pt-BR). In Portugal (pt-PT), use 'ecrã'.",
+      "suggestion": "Replace with 'ecrã'.",
+      "source": "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/ecra/186"
+    },
+    {
+      "id": "VAR-PT-VOCAB-TELEMOVEL",
+      "name": "Term 'telemóvel' in Brazil",
+      "description": "In Brazil (pt-BR), mobile phones are called 'celular'. 'Telemóvel' is European Portuguese.",
+      "severity": "warn",
+      "appliesTo": ["pt-BR"],
+      "pattern": "\\b(telemóvel|telemóveis|telemovel|telemoveis)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is European Portuguese (pt-PT). In Brazil (pt-BR), use 'celular'.",
+      "suggestion": "Replace with 'celular'.",
+      "source": "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/a-palavra-telemovel/14009"
+    },
+    {
+      "id": "VAR-PT-VOCAB-CELULAR",
+      "name": "Term 'celular' in Portugal",
+      "description": "In Portugal (pt-PT), mobile phones are called 'telemóvel'. 'Celular' is Brazilian Portuguese.",
+      "severity": "warn",
+      "appliesTo": ["pt-PT"],
+      "pattern": "\\b(celular|celulares)\\b",
+      "flags": "i",
+      "message": "Term '{match}' for mobile phone is Brazilian Portuguese (pt-BR). In Portugal (pt-PT), use 'telemóvel'.",
+      "suggestion": "Replace with 'telemóvel'.",
+      "source": "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/a-palavra-telemovel/14009"
+    },
+    {
+      "id": "VAR-PT-VOCAB-UTILIZADOR",
+      "name": "Term 'utilizador' in Brazil",
+      "description": "In Brazil (pt-BR), digital service users are called 'usuário'. 'Utilizador' is European Portuguese.",
+      "severity": "warn",
+      "appliesTo": ["pt-BR"],
+      "pattern": "\\b(utilizador|utilizadores|utilizadora|utilizadoras)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is European Portuguese (pt-PT). In Brazil (pt-BR), use 'usuário'.",
+      "suggestion": "Replace with 'usuário'.",
+      "source": "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/usuario-ou-utente/13533"
+    },
+    {
+      "id": "VAR-PT-VOCAB-USUARIO",
+      "name": "Term 'usuário' in Portugal",
+      "description": "In Portugal (pt-PT), 'utilizador' is standard for digital/software users. 'Usuário' is Brazilian Portuguese.",
+      "severity": "warn",
+      "appliesTo": ["pt-PT"],
+      "pattern": "\\b(usuário|usuários|usuária|usuárias|usuario|usuarios|usuaria|usuarias)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is Brazilian Portuguese (pt-BR). In Portugal (pt-PT), use 'utilizador'.",
+      "suggestion": "Replace with 'utilizador'.",
+      "source": "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/usuario-ou-utente/13533"
+    },
+    {
+      "id": "VAR-PT-PRONOUN-VOCE",
+      "name": "Explicit 'você' in Portugal",
+      "description": "In Portugal (pt-PT), direct address with explicit pronoun 'você' is avoided in marketing and app copy; informal 'tu' forms or third-person subject elision are standard.",
+      "severity": "warn",
+      "appliesTo": ["pt-PT"],
+      "pattern": "\\b(você|vocês)\\b",
+      "flags": "i",
+      "message": "Explicit '{match}' is characteristic of Brazilian Portuguese. In Portugal (pt-PT), use 'tu' forms or omit the subject pronoun.",
+      "suggestion": "Use 'tu' forms or omit the subject pronoun.",
+      "source": "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/o-uso-do-pronome-voce/10695"
+    },
+    {
+      "id": "VAR-PT-GERUND-PT",
+      "name": "Gerund progressive in Portugal",
+      "description": "In European Portuguese (pt-PT), progressive aspect uses 'estar a + infinitivo' (e.g. 'está a fazer') rather than 'estar + gerúndio' ('está fazendo').",
+      "severity": "warn",
+      "appliesTo": ["pt-PT"],
+      "pattern": "\\b(estou|está|estamos|estão|estava|estavam)\\s+(fazendo|baixando|carregando|enviando|jogando|comprando|assistindo|ouvindo|usando)\\b",
+      "flags": "i",
+      "message": "Progressive construction '{match}' with gerund is Brazilian Portuguese (pt-BR). In Portugal (pt-PT), use 'estar a + infinitivo' (e.g. 'a fazer').",
+      "suggestion": "Replace with 'estar a + infinitivo'.",
+      "source": "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/infinitivo-depois-do-gerundio/10432"
+    },
+    {
+      "id": "VAR-PT-GERUND-BR",
+      "name": "'A + infinitivo' progressive in Brazil",
+      "description": "In Brazilian Portuguese (pt-BR), progressive aspect uses gerund ('está fazendo') rather than European 'estar a + infinitivo' ('está a fazer').",
+      "severity": "warn",
+      "appliesTo": ["pt-BR"],
+      "pattern": "\\b(estou|está|estamos|estão|estava|estavam)\\s+a\\s+(fazer|descarregar|carregar|enviar|jogar|comprar|ouvir|usar)\\b",
+      "flags": "i",
+      "message": "Progressive construction '{match}' with 'a + infinitivo' is European Portuguese (pt-PT). In Brazil (pt-BR), use gerund (e.g. 'fazendo', 'baixando').",
+      "suggestion": "Replace with gerund (e.g. 'fazendo', 'baixando').",
+      "source": "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/infinitivo-depois-do-gerundio/10432"
+    },
+    {
+      "id": "VAR-PT-VOCAB-BAIXAR",
+      "name": "Term 'baixar' in Portugal",
+      "description": "In Portugal (pt-PT), 'descarregar' or 'transferir' is standard for downloading. 'Baixar' is Brazilian Portuguese.",
+      "severity": "warn",
+      "appliesTo": ["pt-PT"],
+      "pattern": "\\b(baixar|baixe|baixa(?!\\s+de\\s+preços?\\b)|baixando)\\b",
+      "flags": "i",
+      "message": "Term '{match}' for downloading is Brazilian Portuguese (pt-BR). In Portugal (pt-PT), use 'descarregar' or 'transferir'.",
+      "suggestion": "Replace with 'descarregar' or 'transferir'.",
+      "source": "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/descarregar-ou-baixar/27188"
+    },
+    {
+      "id": "VAR-PT-VOCAB-DESCARREGAR",
+      "name": "Term 'descarregar' in Brazil",
+      "description": "In Brazil (pt-BR), 'baixar' is standard for downloading. 'Descarregar' is European Portuguese.",
+      "severity": "warn",
+      "appliesTo": ["pt-BR"],
+      "pattern": "\\b(descarregar|descarregue|descarrega|descarregando)\\b",
+      "flags": "i",
+      "message": "Term '{match}' for downloading is European Portuguese (pt-PT). In Brazil (pt-BR), use 'baixar'.",
+      "suggestion": "Replace with 'baixar'.",
+      "source": "https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/descarregar-ou-baixar/27188"
+    }
+  ]
+}

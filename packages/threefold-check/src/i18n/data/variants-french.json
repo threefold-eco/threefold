@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "French Regional Variant Rules",
+  "description": "Linguistic, vocabulary, and borrowing rules distinguishing fr-CA (Quebec/Canadian French) and fr-FR (Metropolitan French).",
+  "rules": [
+    {
+      "id": "VAR-FR-ANGLICISM-EMAIL",
+      "name": "Anglicism 'email' in Quebec French",
+      "description": "In Quebec (fr-CA), the OQLF recommends 'courriel' (or 'courrier électronique') rather than the borrowed English term 'email' / 'e-mail'.",
+      "severity": "warn",
+      "appliesTo": ["fr-CA"],
+      "pattern": "\\b(email|emails|e-mail|e-mails)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is an unadapted anglicism. In Quebec (fr-CA), use 'courriel' (OQLF standard).",
+      "suggestion": "Replace with 'courriel'.",
+      "source": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8353974/courriel"
+    },
+    {
+      "id": "VAR-FR-ANGLICISM-SHOPPING",
+      "name": "Anglicism 'shopping' in Quebec French",
+      "description": "In Quebec (fr-CA), 'magasiner' or 'magasinage' is standard. 'Shopping' is an anglicism common in European French.",
+      "severity": "warn",
+      "appliesTo": ["fr-CA"],
+      "pattern": "\\b(shopping|faire du shopping)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is an anglicism. In Quebec (fr-CA), use 'magasiner' or 'magasinage'.",
+      "suggestion": "Replace with 'magasiner' or 'magasinage'.",
+      "source": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8357752/magasiner"
+    },
+    {
+      "id": "VAR-FR-ANGLICISM-CHAT",
+      "name": "Anglicism 'chat' / 'chatter' in Quebec French",
+      "description": "In Quebec (fr-CA), the OQLF created and standardised 'clavarder' and 'clavardage' for online instant messaging. 'Chat' or 'chatter' are anglicisms.",
+      "severity": "warn",
+      "appliesTo": ["fr-CA"],
+      "pattern": "\\b(chatter|tchater|tchatter|live chat|chat en direct)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is an anglicism for online messaging. In Quebec (fr-CA), use 'clavarder' or 'clavardage'.",
+      "suggestion": "Replace with 'clavarder' or 'clavardage'.",
+      "source": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8392462/clavarder"
+    },
+    {
+      "id": "VAR-FR-ANGLICISM-WEEKEND",
+      "name": "Anglicism 'week-end' in Quebec French",
+      "description": "In Quebec (fr-CA), 'fin de semaine' is standard. 'Week-end' is a borrowed anglicism standard in European French (fr-FR).",
+      "severity": "warn",
+      "appliesTo": ["fr-CA"],
+      "pattern": "\\b(week-end|weekend|week-ends|weekends)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is an anglicism common in France. In Quebec (fr-CA), use 'fin de semaine'.",
+      "suggestion": "Replace with 'fin de semaine'.",
+      "source": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8361442/fin-de-semaine"
+    },
+    {
+      "id": "VAR-FR-VOCAB-MAGASINER-FR",
+      "name": "Quebec term 'magasiner' in France",
+      "description": "In France (fr-FR), 'magasiner' is not used for retail shopping. Use 'faire les magasins' or 'faire vos achats'.",
+      "severity": "warn",
+      "appliesTo": ["fr-FR"],
+      "pattern": "\\b(magasiner|magasinage|magasinez|magasine)\\b",
+      "flags": "i",
+      "message": "Term '{match}' for retail shopping is Canadian French. In France (fr-FR), use 'faire les magasins' or 'faire vos achats'.",
+      "suggestion": "Replace with 'faire les magasins' or 'faire vos achats'.",
+      "source": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8357752/magasiner"
+    },
+    {
+      "id": "VAR-FR-VOCAB-CLAVARDER-FR",
+      "name": "Quebec term 'clavarder' in France",
+      "description": "In France (fr-FR), 'clavarder' is a Quebec-specific neologism not commonly used. Use 'discuter en ligne' or 'messagerie instantanée'.",
+      "severity": "warn",
+      "appliesTo": ["fr-FR"],
+      "pattern": "\\b(clavarder|clavardage|clavardez|clavardeur)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is specific to Quebec French (fr-CA). In France (fr-FR), use 'discuter en ligne' or 'messagerie'.",
+      "suggestion": "Replace with 'discuter en ligne' or 'messagerie'.",
+      "source": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8392462/clavarder"
+    }
+  ]
+}

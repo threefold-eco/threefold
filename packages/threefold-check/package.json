@@ -1,0 +1,52 @@
+{
+  "name": "threefold-check",
+  "version": "0.2.0",
+  "description": "Check whether your app is ready to ship in another language. Offline readiness CLI and agent skill for a new country: app, website and shop.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "threefold-check": "src/i18n/bin/threefold-check.mjs"
+  },
+  "exports": {
+    ".": "./src/i18n/engine.mjs",
+    "./summary": "./src/i18n/summary.mjs"
+  },
+  "imports": {
+    "#core/language-detect.mjs": "./src/language-detect.mjs",
+    "#core/cut-text.mjs": "./src/cut-text.mjs"
+  },
+  "files": [
+    "src",
+    "skills",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "keywords": [
+    "i18n",
+    "l10n",
+    "localisation",
+    "localization",
+    "ios",
+    "android",
+    "nextjs",
+    "flutter",
+    "react-native",
+    "aso",
+    "hreflang",
+    "sitemap",
+    "ecommerce"
+  ],
+  "homepage": "https://threefold.eco/i18n-check/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/threefold-eco/threefold.git",
+    "directory": "packages/threefold-check"
+  },
+  "dependencies": {
+    "ignore": "^7.0.5"
+  }
+}

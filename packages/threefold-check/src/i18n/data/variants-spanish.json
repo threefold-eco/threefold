@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "Spanish Regional Variant Rules",
+  "description": "Linguistic, grammatical, and vocabulary rules distinguishing es-ES (Spain), es-MX (Mexico), and es-AR (Argentina / Rioplatense).",
+  "rules": [
+    {
+      "id": "VAR-ES-VOSOTROS-LATAM",
+      "name": "Vosotros in Latin America",
+      "description": "Vosotros pronouns and second-person plural verb forms are not used in Latin America (es-MX, es-AR). Use 'ustedes' and third-person plural verbs.",
+      "severity": "warn",
+      "appliesTo": ["es-MX", "es-AR", "es-419", "es-CO", "es-CL", "es-PE"],
+      "pattern": "\\b(vosotros|vosotras|os|vuestro|vuestra|vuestros|vuestras)\\b",
+      "flags": "i",
+      "message": "Found vosotros form '{match}'. In Latin America (es-MX, es-AR), use 'ustedes' and 'su/sus'.",
+      "suggestion": "Replace with 'ustedes', 'les', or 'su/sus'.",
+      "source": "https://www.rae.es/dpd/pronombres%20personales"
+    },
+    {
+      "id": "VAR-ES-VOSEO-AR",
+      "name": "Voseo Imperatives in Argentina",
+      "description": "In Argentina (es-AR), conversational copy and CTAs use voseo imperatives rather than peninsular/tú imperatives.",
+      "severity": "warn",
+      "appliesTo": ["es-AR"],
+      "pattern": "\\b(?:(?<!\\b(?:la|una|esta|esa|mi|tu|su|nuestra|de)\\s+)(?:descarga|compra)|suscríbete|regístrate|haz|empieza|ingresa|elige|comparte)\\b",
+      "flags": "i",
+      "message": "CTA or imperative '{match}' uses tú form. Argentine Spanish (es-AR) typically uses voseo (e.g. 'descargá', 'suscribite', 'comprá', 'registrate', 'hacé', 'empezá').",
+      "suggestion": "Use voseo form: 'descargá', 'suscribite', 'comprá', 'hacé', 'empezá'.",
+      "source": "https://www.rae.es/dpd/voseo"
+    },
+    {
+      "id": "VAR-ES-TABOO-COGER",
+      "name": "Taboo verb 'coger' in Latin America",
+      "description": "In Mexico and Argentina (and greater Latin America), the verb 'coger' carries an explicit sexual taboo meaning. Use 'tomar', 'agarrar', or 'seleccionar'.",
+      "severity": "warn",
+      "appliesTo": ["es-MX", "es-AR", "es-419", "es-CO", "es-CL", "es-PE", "es-UY"],
+      "pattern": "\\b(coger|coge|coges|cogemos|cogéis|cogen|cogí|cogió|cogieron|cogiendo|cogido)\\b",
+      "flags": "i",
+      "message": "The verb '{match}' has a vulgar sexual taboo connotation in Latin America. Use 'tomar', 'agarrar', or 'seleccionar'.",
+      "suggestion": "Replace with 'tomar', 'agarrar', or 'seleccionar'.",
+      "source": "https://dle.rae.es/coger"
+    },
+    {
+      "id": "VAR-ES-VOCAB-MOVIL",
+      "name": "Term 'móvil' vs 'celular'",
+      "description": "'Móvil' as the noun for a phone (tu móvil, el móvil) is peninsular Spanish (es-ES). The countries in `uses` say 'celular' for it. As an adjective (aplicaciones móviles, datos móviles) or a label (Móvil) it is ordinary Spanish everywhere, so only the noun after an article, a possessive or a demonstrative is flagged, and only for a country on the `uses` list.",
+      "severity": "warn",
+      "appliesTo": ["es-MX", "es-AR", "es-419", "es-CO", "es-CL"],
+      "uses": { "es-MX": "celular", "es-AR": "celular", "es-419": "celular", "es-CO": "celular", "es-CL": "celular" },
+      "pattern": "(?<=\\b(?:mi|tu|su|el|un|al|del|este|ese|mis|tus|sus|los|unos|estos|nuestro|nuestros)\\s{1,3}(?:nuevo\\s{1,3})?)(?:móvil|móviles|movil|moviles)\\b",
+      "flags": "i",
+      "message": "Term '{match}' for a phone is typical in Spain (es-ES). In {country} the word is '{use}'.",
+      "suggestion": "Replace with '{use}'.",
+      "source": "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    },
+    {
+      "id": "VAR-ES-VOCAB-CELULAR",
+      "name": "Term 'celular' in Spain",
+      "description": "'Celular' is Latin American Spanish. In Spain (es-ES), 'móvil' is standard.",
+      "severity": "warn",
+      "appliesTo": ["es-ES"],
+      "pattern": "\\b(celular|celulares)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is Latin American. In Spain (es-ES), use 'móvil'.",
+      "suggestion": "Replace with 'móvil'.",
+      "source": "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    },
+    {
+      "id": "VAR-ES-VOCAB-ORDENADOR",
+      "name": "Term 'ordenador' vs 'computadora'",
+      "description": "'Ordenador' is used in Spain (es-ES). In Latin America (es-MX, es-AR), 'computadora' (or 'computador') is standard.",
+      "severity": "warn",
+      "appliesTo": ["es-MX", "es-AR", "es-419", "es-CO", "es-CL"],
+      "pattern": "\\b(ordenador|ordenadores)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is used in Spain (es-ES). In Latin America, use 'computadora' or 'computador'.",
+      "suggestion": "Replace with 'computadora'.",
+      "source": "https://support.apple.com/guide/applestyleguide/welcome/web"
+    },
+    {
+      "id": "VAR-ES-VOCAB-COMPUTADORA",
+      "name": "Term 'computadora' in Spain",
+      "description": "'Computadora' is used in Latin America. In Spain (es-ES), 'ordenador' is standard.",
+      "severity": "warn",
+      "appliesTo": ["es-ES"],
+      "pattern": "\\b(computadora|computadoras|computador|computadores)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is Latin American. In Spain (es-ES), use 'ordenador'.",
+      "suggestion": "Replace with 'ordenador'.",
+      "source": "https://support.apple.com/guide/applestyleguide/welcome/web"
+    },
+    {
+      "id": "VAR-ES-VOCAB-COCHE",
+      "name": "Term 'coche' in Argentina",
+      "description": "In Argentina (es-AR), 'auto' is the universal term for car. 'Coche' sounds foreign or refers to a baby carriage ('cochecito').",
+      "severity": "warn",
+      "appliesTo": ["es-AR", "es-CL", "es-CO"],
+      "pattern": "\\b(coche|coches)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is Peninsular. In Argentina (es-AR), use 'auto'.",
+      "suggestion": "Replace with 'auto'.",
+      "source": "https://www.rae.es/dpd/coche"
+    },
+    {
+      "id": "VAR-ES-VOCAB-CARRO",
+      "name": "Term 'carro' in Spain",
+      "description": "In Spain (es-ES), 'carro' means shopping cart or cart. Use 'coche' for an automobile.",
+      "severity": "warn",
+      "appliesTo": ["es-ES"],
+      "pattern": "\\b(carro|carros)\\b",
+      "flags": "i",
+      "message": "Term '{match}' for automobile is Latin American. In Spain (es-ES), use 'coche'.",
+      "suggestion": "Replace with 'coche'.",
+      "source": "https://www.rae.es/dpd/carro"
+    },
+    {
+      "id": "VAR-ES-VOCAB-BILLETE",
+      "name": "Term 'billete' in Latin America",
+      "description": "In Spain, 'billete' is transit/flight ticket. In Latin America (es-MX, es-AR), 'boleto' or 'pasaje' is standard ('billete' refers to currency banknotes).",
+      "severity": "warn",
+      "appliesTo": ["es-MX", "es-AR", "es-419", "es-CO", "es-CL"],
+      "pattern": "\\b(billete|billetes)\\b",
+      "flags": "i",
+      "message": "Term '{match}' for transit tickets is Peninsular. In Latin America, use 'boleto' or 'pasaje'.",
+      "suggestion": "Replace with 'boleto' or 'pasaje'.",
+      "source": "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    },
+    {
+      "id": "VAR-ES-VOCAB-BOLETO",
+      "name": "Term 'boleto' in Spain",
+      "description": "In Spain (es-ES), 'billete' or 'entrada' is standard for tickets. 'Boleto' usually refers to lottery tickets.",
+      "severity": "warn",
+      "appliesTo": ["es-ES"],
+      "pattern": "\\b(boleto|boletos)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is Latin American. In Spain (es-ES), use 'billete' or 'entrada'.",
+      "suggestion": "Replace with 'billete' or 'entrada'.",
+      "source": "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    },
+    {
+      "id": "VAR-ES-VOCAB-CONDUCIR",
+      "name": "Term 'conducir' vs 'manejar'",
+      "description": "'Manejar' is the everyday verb for driving in Latin America. In Spain, 'conducir' is standard.",
+      "severity": "warn",
+      "appliesTo": ["es-MX", "es-AR", "es-CO", "es-CL"],
+      "pattern": "\\b(conducir|conduce|conduces|conduciendo)\\b",
+      "flags": "i",
+      "message": "Term '{match}' is formal in conversational Mexican/Argentine copy. In everyday context, 'manejar' is standard.",
+      "suggestion": "Consider 'manejar' for conversational copy.",
+      "source": "https://support.apple.com/guide/applestyleguide/welcome/web"
+    }
+  ]
+}

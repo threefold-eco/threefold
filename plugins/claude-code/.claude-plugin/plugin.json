@@ -1,0 +1,24 @@
+{
+  "name": "threefold",
+  "version": "1.0.0",
+  "description": "Cross-market app intelligence across Brand (storefronts), Organic (creators & social), and Paid (ad libraries) pillars.",
+  "author": {
+    "name": "threefold",
+    "email": "info@threefold.eco",
+    "url": "https://threefold.eco"
+  },
+  "homepage": "https://threefold.eco",
+  "repository": "https://github.com/threefold-eco/threefold",
+  "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://threefold.eco/privacy/",
+  "mcpServers": {
+    "threefold": {
+      "type": "http",
+      "url": "https://threefold.eco/mcp"
+    }
+  },
+  "skills": [
+    "./skills/localise-app",
+    "./skills/use-threefold"
+  ]
+}
