@@ -112,7 +112,7 @@ export const check = {
         ...[...pluralGroups(data)].map(([key, val]) => ({ key, defined: new Set(Object.keys(val)), snippet: `"${key}": { ... }`, what: `Plural group "${key}"`, fixFor: (req) => `Add "${req}" form to plural object "${key}".` })),
         ...[...suffixPlurals(data, baseData, base?.lang ?? "en")].map(({ path, name, categories }) => ({ key: path, defined: categories, snippet: `"${name}_other": "..."`, what: `Plural keys "${path}_*"`, fixFor: (req) => `Add the key "${name}_${req}" beside the other "${name}_*" keys.` })),
       ];
-      for (const { key, defined, snippet, what, fixFor } of groups) {
+      for (const { defined, snippet, what, fixFor } of groups) {
         for (const req of requiredCategories) {
           // 'many' in Spanish/French/Portuguese is strictly for compact millions, so 'one' and 'other' are essential
           if (req === "many" && (lang === "es" || lang === "fr" || lang === "it" || lang === "pt")) continue;

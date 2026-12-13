@@ -1,4 +1,6 @@
 // CHK-FLT-002: Flutter l10n.yaml and localization delegates
+import { isNonShippedFile } from "../context.mjs";
+
 export const check = {
   id: "CHK-FLT-002",
   name: "Flutter l10n.yaml & Localization Delegates",
@@ -9,15 +11,20 @@ export const check = {
   description: "Ensures Flutter l10n.yaml configuration exists and localization delegates are configured in MaterialApp/CupertinoApp.",
 
   async run(ctx) {
-    const hasPubspec = ctx.hasFile("pubspec.yaml");
-    const hasArb = ctx.findFiles((f) => f.endsWith(".arb")).length > 0;
+    const hasPubspec = ctx.findFiles((f) => /(?:^|\/)pubspec\.yaml$/i.test(f) && !isNonShippedFile(f)).length > 0;
+    const arbFiles = ctx.findFiles((f) => f.endsWith(".arb"));
+    const hasArb = arbFiles.length > 0;
 
     if (!hasPubspec && !hasArb) {
       return [{ id: this.id, status: "not_applicable", message: "Not a Flutter project." }];
     }
 
     const findings = [];
-    const hasL10nYaml = ctx.hasFile("l10n.yaml");
+    const l10nYamls = ctx.findFiles((f) => /(?:^|\/)l10n\.yaml$/i.test(f) && !isNonShippedFile(f));
+    const hasL10nYaml = l10nYamls.some((yamlPath) => {
+      const dir = yamlPath.includes("/") ? yamlPath.slice(0, yamlPath.lastIndexOf("/") + 1) : "";
+      return !dir || !hasArb || arbFiles.some((arb) => arb.startsWith(dir));
+    });
 
     if (!hasL10nYaml) {
       findings.push({

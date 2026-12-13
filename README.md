@@ -1,5 +1,7 @@
 # threefold
 
+threefold helps a business go from 0 to 100 in a new country, in one place. This repository holds the open-source part: a free checker, the public agent skills and a Claude Code plugin. The product is at [threefold.eco](https://threefold.eco).
+
 Check whether your app is ready to ship in another language, and let your coding agent fix what the check finds. Free, open source (Apache-2.0), no account.
 
 ## Install

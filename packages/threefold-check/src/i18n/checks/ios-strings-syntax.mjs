@@ -92,7 +92,6 @@ export const check = {
           }
 
           // Check for balanced quotes
-          const quoteCount = (line.match(/"/g) || []).length;
           // Note: escaped quotes \" don't count toward unclosed string delimiters
           const unescapedQuoteCount = (line.replace(/\\"/g, "").match(/"/g) || []).length;
           if (unescapedQuoteCount % 2 !== 0) {

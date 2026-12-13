@@ -6,8 +6,10 @@
 //   node modules/product/i18n/bin/threefold-check.mjs . --markets de-DE,ja-JP
 //
 // Exit codes: 0 `complete` or `complete_static`, 1 `incomplete`, 2 a usage error or a folder it cannot read.
+import { readFileSync } from "node:fs";
 import { stat } from "node:fs/promises";
-import { resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { runChecks } from "../engine.mjs";
 import { unknownChecksMessage } from "../checks/index.mjs";
@@ -30,6 +32,7 @@ It reads your files on your machine. It sends nothing anywhere.
   --legal                 add the legal review items (off by default; not legal advice)
   --pr-comment            print the Markdown a pull request gets: hardcoded strings, missing plurals, SEO tags
   --baseline <file>       with --pr-comment: the base branch's --json report, so the comment says what is new
+  --version, -v           print the package version
   --help                  this text
 
 exit code: 0 complete or complete_static, 1 incomplete, 2 usage error or unreadable path`;
@@ -45,8 +48,22 @@ const OPTIONS = {
   legal: { type: "boolean", default: false },
   "pr-comment": { type: "boolean", default: false },
   baseline: { type: "string" },
+  version: { type: "boolean", short: "v", default: false },
   help: { type: "boolean", short: "h", default: false }
 };
+
+function packageVersion() {
+  const binDir = dirname(fileURLToPath(import.meta.url));
+  for (const rel of ["../../../package.json", "../../../../package.json"]) {
+    try {
+      const pkg = JSON.parse(readFileSync(join(binDir, rel), "utf8"));
+      if (typeof pkg?.version === "string" && pkg.version) return pkg.version;
+    } catch {
+      // Try next candidate path (staged OSS tarball vs repo layout).
+    }
+  }
+  return "0.0.0";
+}
 
 const list = (value) => (value ? String(value).split(",").map((item) => item.trim()).filter(Boolean) : []);
 
@@ -77,6 +94,10 @@ export async function main(argv, { out = process.stdout, err = process.stderr } 
   const { values, positionals } = parsed;
   if (values.help) {
     out.write(`${USAGE}\n`);
+    return EXIT.ok;
+  }
+  if (values.version) {
+    out.write(`${packageVersion()}\n`);
     return EXIT.ok;
   }
   if (positionals.length > 1) {

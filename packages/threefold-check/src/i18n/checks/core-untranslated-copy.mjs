@@ -7,6 +7,7 @@ import { findLocale, isSentenceKey } from "../string-catalog.mjs";
 import { detectLanguage, stopwordHits } from "#core/language-detect.mjs";
 import { lintVariant } from "../variants.mjs";
 import {
+  findBaseWebJsonFile,
   isWebLocaleJsonFile,
   resolveWebJsonTarget,
   resolveAndroidTarget,
@@ -357,7 +358,11 @@ export const check = {
       // Check language detection over concatenated target text
       const corpusText = corpusWords.join(" ").trim();
       const wordCount = (corpusText.match(/[a-zA-ZÀ-ÿ]+/g) || []).length;
-      const scriptDetected = detectLanguage(corpusText);
+      const rawScriptDetected = detectLanguage(corpusText);
+      const kanaCount = (corpusText.match(/[\u3040-\u309F\u30A0-\u30FF]/g) || []).length;
+      // Short Japanese UI strings with <=5 kana (e.g. "配送と返品ポリシー") fall below detectLanguage's >5 kana threshold;
+      // real Chinese translations do not contain Japanese kana.
+      const scriptDetected = targetLang === "ja" && rawScriptDetected === "zh" && kanaCount >= 2 ? "ja" : rawScriptDetected;
       const isNonLatinScript = ["ja", "ko", "zh", "th", "ar", "hi", "he"].includes(scriptDetected);
 
       if (wordCount < 6 && !isNonLatinScript) {
@@ -398,10 +403,7 @@ export const check = {
     const jsonFiles = ctx.findFiles(isWebLocaleJsonFile);
 
     if (jsonFiles.length > 0) {
-      const baseFile = jsonFiles.find((f) => {
-        const name = f.split("/").pop();
-        return name === `${baseLocale}.json` || name === "en.json" || f.includes(`/${baseLocale}/`) || f.includes("/en/");
-      }) || jsonFiles[0];
+      const baseFile = findBaseWebJsonFile(jsonFiles, baseLocale) || jsonFiles[0];
 
       const baseJson = await ctx.readJson(baseFile);
       const basePairs = flattenStrings(baseJson);

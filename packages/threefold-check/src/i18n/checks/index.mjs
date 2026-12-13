@@ -17,6 +17,7 @@ import { check as chkAnd001 } from "./android-qualifiers.mjs";
 import { check as chkAnd002 } from "./android-missing-translation.mjs";
 import { check as chkAnd003 } from "./android-plurals.mjs";
 import { check as chkAnd004 } from "./android-locales-config.mjs";
+import { check as chkAnd005 } from "./android-rtl.mjs";
 
 import { check as chkWeb001 } from "./web-json-parity.mjs";
 import { check as chkWeb002 } from "./web-literal-jsx.mjs";
@@ -72,6 +73,7 @@ export const CHECKS = [
   chkAnd002,
   chkAnd003,
   chkAnd004,
+  chkAnd005,
   // Web
   chkWeb001,
   chkWeb002,

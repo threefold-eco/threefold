@@ -1,5 +1,6 @@
 // CHK-CORE-004: Placeholder / ICU token mismatch
-import { baseJsonLocale, localeInScope, localeJsonGroup } from "../resolve-target.mjs";
+import { androidStringValues } from "../android-xml.mjs";
+import { baseJsonLocale, localeInScope, localeJsonGroup, normalizeLocaleTag } from "../resolve-target.mjs";
 import { pluralBranch, pluralKeyGroups } from "../plural-keys.mjs";
 import {
   catalogLocales,
@@ -283,7 +284,161 @@ export const check = {
       }
     }
 
-    if (jsonFiles.length === 0 && catalogFiles.length === 0) {
+    // Legacy iOS .strings files (<base>.lproj/<name>.strings vs <target>.lproj/<name>.strings)
+    // Single-pass lexer preserves `/*` and `//` inside quoted values and unescapes in one pass.
+    const unescapeDotString = (raw) => raw.replace(/\\([\\nrt"])/g, (_, c) => (c === "n" ? "\n" : c === "r" ? "\r" : c === "t" ? "\t" : c));
+    const parseDotStrings = (text) => {
+      const pairs = new Map();
+      const tokens = [];
+      let i = 0;
+      const n = text.length;
+      while (i < n) {
+        const ch = text[i];
+        if (ch === "/" && text[i + 1] === "*") {
+          i += 2;
+          while (i < n && !(text[i] === "*" && text[i + 1] === "/")) i++;
+          i += 2;
+          continue;
+        }
+        if (ch === "/" && text[i + 1] === "/") {
+          i += 2;
+          while (i < n && text[i] !== "\n") i++;
+          continue;
+        }
+        if (ch === '"') {
+          let raw = "";
+          i++;
+          while (i < n) {
+            if (text[i] === "\\" && i + 1 < n) {
+              raw += text[i] + text[i + 1];
+              i += 2;
+              continue;
+            }
+            if (text[i] === '"') {
+              i++;
+              break;
+            }
+            raw += text[i++];
+          }
+          tokens.push({ type: "str", value: unescapeDotString(raw) });
+          continue;
+        }
+        if (ch === "=" || ch === ";") {
+          tokens.push({ type: ch });
+        }
+        i++;
+      }
+      for (let t = 0; t + 3 < tokens.length; t++) {
+        if (tokens[t].type === "str" && tokens[t + 1].type === "=" && tokens[t + 2].type === "str" && tokens[t + 3].type === ";") {
+          pairs.set(tokens[t].value, tokens[t + 2].value);
+          t += 3;
+        }
+      }
+      return pairs;
+    };
+    const dotStringsFiles = ctx.findFiles((f) => /\.lproj\/[^/]+\.strings$/i.test(f));
+    const iosGroups = new Map();
+    for (const f of dotStringsFiles) {
+      const m = /^(.*?)([^/]+)\.lproj\/([^/]+\.strings)$/i.exec(f);
+      if (!m) continue;
+      const groupKey = `${m[1]}::${m[3]}`;
+      if (!iosGroups.has(groupKey)) iosGroups.set(groupKey, new Map());
+      iosGroups.get(groupKey).set(m[2], f);
+    }
+    const baseLangNorm = normalizeLocaleTag(ctx.baseLocale || "en").split("-")[0];
+    for (const locMap of iosGroups.values()) {
+      const baseKey =
+        [...locMap.keys()].find((l) => l.toLowerCase() === baseLangNorm) ??
+        [...locMap.keys()].find((l) => normalizeLocaleTag(l).split("-")[0] === baseLangNorm) ??
+        [...locMap.keys()].find((l) => l.toLowerCase() === "base");
+      if (!baseKey) continue;
+      const baseContent = await ctx.readFile(locMap.get(baseKey));
+      if (!baseContent) continue;
+      const basePairs = parseDotStrings(baseContent);
+      for (const [targetLoc, targetFile] of locMap.entries()) {
+        if (targetLoc === baseKey || targetLoc.toLowerCase() === "base") continue;
+        if (ctx.markets.length > 0 && !localeInScope(ctx.markets, targetLoc)) continue;
+        const targetContent = await ctx.readFile(targetFile);
+        if (!targetContent) continue;
+        const targetPairs = parseDotStrings(targetContent);
+        for (const [key, baseVal] of basePairs.entries()) {
+          const targetVal = targetPairs.get(key);
+          if (targetVal === undefined) continue;
+          const expected = scanPlaceholders(baseVal);
+          const found = scanPlaceholders(targetVal);
+          const problem = placeholderProblem(expected, found);
+          if (!problem) continue;
+          findings.push({
+            id: this.id,
+            status: "fail",
+            file: targetFile,
+            snippet: `"${key}" = "${targetVal}";`,
+            message: problem.kind === "order"
+              ? `Placeholder order differs for key "${key}" in "${targetLoc}". Expected [${shown(expected)}], found [${shown(found)}]: un-numbered specifiers are filled in order, so the values land in the wrong slots or the app crashes.`
+              : `Placeholder mismatch for key "${key}" in "${targetLoc}". Expected [${shown(expected)}], found [${shown(found)}].`,
+            fix: `Keep the base specifiers (${shown(expected)}) in "${key}". Use positional forms like %2$@ when word order changes.`
+          });
+        }
+      }
+    }
+
+    // Android strings.xml files (res/values/*strings.xml vs res/values-<locale>/*strings.xml)
+    const excludedAndroid = /\/(?:debug|test|tests|androidTest|unitTest|benchmark|benchmarks|fixtures|build|\.gradle)\//i;
+    const androidXmlFiles = ctx.findFiles((f) => f.endsWith("strings.xml") && !excludedAndroid.test(`/${f}`));
+    const androidBaseFiles = androidXmlFiles.filter((f) => /\/values\/[^/]*strings\.xml$/i.test(`/${f}`));
+    const androidResRoot = (f) => {
+      const idx = f.lastIndexOf("/res/");
+      return idx !== -1 ? f.slice(0, idx + 4) : f.startsWith("res/") ? "res" : f.split("/").slice(0, -2).join("/");
+    };
+    const androidQualifierLocale = (dirName) => {
+      const bcp = /^values-b\+([a-z]{2,3}(?:\+[A-Za-z0-9]+)*)$/.exec(dirName);
+      if (bcp) return bcp[1].replaceAll("+", "-");
+      const legacy = /^values-([a-z]{2})(?:-r([A-Z]{2}))?$/.exec(dirName);
+      if (legacy) return legacy[2] ? `${legacy[1]}-${legacy[2]}` : legacy[1];
+      return null;
+    };
+    for (const baseFile of androidBaseFiles) {
+      const baseContent = await ctx.readFile(baseFile);
+      if (!baseContent) continue;
+      const baseMap = new Map();
+      for (const item of androidStringValues(baseContent)) baseMap.set(item.key, item.value);
+      if (baseMap.size === 0) continue;
+      const root = androidResRoot(baseFile);
+      for (const targetFile of androidXmlFiles) {
+        if (targetFile === baseFile || androidResRoot(targetFile) !== root) continue;
+        const dirName = targetFile.split("/").at(-2) ?? "";
+        const targetLoc = androidQualifierLocale(dirName);
+        if (!targetLoc) continue;
+        if (ctx.markets.length > 0 && !localeInScope(ctx.markets, targetLoc)) continue;
+        const targetContent = await ctx.readFile(targetFile);
+        if (!targetContent) continue;
+        for (const { key, value: targetVal } of androidStringValues(targetContent)) {
+          // androidStringValues yields plural keys as `${pluralName}.${qty}` (e.g. "songs.one").
+          // Fall back to `${pluralName}.other` when the target language needs CLDR categories (`few`/`many`/`two`) absent from English base.
+          const pluralMatch = /^(.+)\.(zero|one|two|few|many|other)$/.exec(key);
+          const baseVal = baseMap.get(key) ?? (pluralMatch ? baseMap.get(`${pluralMatch[1]}.other`) : undefined);
+          if (baseVal === undefined) continue;
+          const category = pluralMatch?.[2] ?? null;
+          if (category && !selectsCategory(targetLoc, category)) continue;
+          const expected = scanPlaceholders(baseVal);
+          const found = scanPlaceholders(targetVal);
+          const problem = placeholderProblem(expected, found, category ? { mayDropCount: mayDropCount(targetLoc, category) } : {});
+          if (!problem) continue;
+          findings.push({
+            id: this.id,
+            status: "fail",
+            file: targetFile,
+            snippet: `<string name="${key}">${targetVal}</string>`,
+            message: problem.kind === "order"
+              ? `Placeholder order differs for Android string "${key}" in "${targetLoc}". Expected [${shown(expected)}], found [${shown(found)}].`
+              : `Placeholder mismatch for Android string "${key}" in "${targetLoc}". Expected [${shown(expected)}], found [${shown(found)}].`,
+            fix: `Keep the base placeholders (${shown(expected)}) in "${key}". Use positional forms like %2$s when word order changes.`
+          });
+        }
+      }
+    }
+
+    if (jsonFiles.length === 0 && catalogFiles.length === 0 && dotStringsFiles.length === 0 && androidBaseFiles.length === 0) {
       return [{ id: this.id, status: "not_applicable", message: "No localized string files found to check placeholders." }];
     }
 

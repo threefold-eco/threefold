@@ -13,8 +13,8 @@ const isSpace = (ch) => ch === " " || ch === "\n" || ch === "\t" || ch === "\r" 
 
 const PRINTF_FLAGS = "-+# 0'";
 const PRINTF_CONVERSIONS = "@diouxXfFeEgGaAcCsSp";
-/** The conversions that may follow a space flag: "5 % a day" and "100% sure" are prose, not "% a" and "% s". */
-const SPACE_FLAG_CONVERSIONS = "@sdifuxXoegc";
+/** The conversions that may follow a space flag: "5 % a day", "100% sure", and "%0% to full charge" are prose, not "% a", "% s", and "% to". */
+const SPACE_FLAG_CONVERSIONS = "@sdifuxXegc";
 
 /**
  * @typedef {object} Specifier
@@ -72,8 +72,10 @@ export function printfSpecifiers(s) {
     if (s.startsWith("hh", j) || s.startsWith("ll", j)) j += 2;
     else if (j < n && "hlqztjL".includes(s[j])) j += 1;
     const length = s.slice(lengthFrom, j);
-    // "50% off" and "100% de descuento" read as "% o" and "% d": a space flag and a letter right after the conversion is prose.
-    const prose = spaceFlag && (/[A-Za-z]/.test(s[j + 1] ?? "") || !SPACE_FLAG_CONVERSIONS.includes(s[j] ?? ""));
+    // "50% off", "100% de descuento", and "%0% to full charge" read as "% o", "% d", and "% to":
+    // a space flag followed by a letter, a bare length modifier without width/precision, or a non-space-flag conversion is prose.
+    const hasWidthOrPrecision = /[\d.*]/.test(s.slice(flagsFrom, lengthFrom));
+    const prose = spaceFlag && (/[A-Za-z]/.test(s[j + 1] ?? "") || (length && !hasWidthOrPrecision) || !SPACE_FLAG_CONVERSIONS.includes(s[j] ?? ""));
     if (j < n && PRINTF_CONVERSIONS.includes(s[j]) && !prose) {
       const type = `${length}${s[j] === "i" ? "d" : s[j]}`;
       if (!position) implicit += 1;
@@ -92,9 +94,6 @@ export function printfSpecifiers(s) {
   }
   return out;
 }
-
-/** The specifiers as the developer wrote them: "%@, %2$lld", or "none". */
-export const specText = (specs) => (specs.length ? specs.map((s) => s.text).join(", ") : "none");
 
 const ICU_BLOCK = /\{\s*[A-Za-z0-9_.-]+\s*,\s*(?:plural|select|selectordinal)\b/;
 const MAX_ICU_DEPTH = 20;

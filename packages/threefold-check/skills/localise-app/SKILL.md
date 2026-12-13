@@ -1,6 +1,6 @@
 ---
 name: localise-app
-description: Check a product for a new country and fix what is missing. Run the local `npx threefold-check` scanner (or fetch rules with the hosted `check` tool when no shell is available): it reads the code, the translations, the App Store keyword fields, a website's hreflang tags and sitemap, and an online shop's currency, payment methods and shipping and returns pages. Fix what the findings show, work down the ranked fix list, and re-run until the verdict is complete_static. Use for "localise this app for Germany", "is this app ready for Japan", "is my site ready for France", "add Spanish", i18n and l10n work on iOS, Android, Flutter, React Native and web apps, sites and shops.
+description: Check a product for a new country and fix what is missing. Run the local `npx threefold-check` scanner (or fetch rules with the hosted `check` tool when no shell is available). It reads the code, the translations, the App Store keyword fields, a website's hreflang tags and sitemap, and an online shop's currency, payment methods and shipping and returns pages. Fix what the findings show, work down the ranked fix list, and re-run until the verdict is complete_static. Use for "localise this app for Germany", "is this app ready for Japan", "is my site ready for France", "add Spanish", i18n and l10n work on iOS, Android, Flutter, React Native and web apps, sites and shops.
 ---
 
 # Localise an app
@@ -71,7 +71,7 @@ When the loop ends, or when the person asks "what first?", work down `fix_list` 
 | `CHK-SHOP-001` | A price is in the wrong currency for the market, or written the wrong way (separators, sign position) | Show the market's currency, formatted with `Intl.NumberFormat(locale, { style: "currency", currency })`. Set `priceCurrency` in the structured data. Do not convert a price yourself: ask the person what the market's price is |
 | `CHK-SHOP-002` | No page of the market names a payment method that shoppers there use | Name the methods the checkout already offers. If it offers none, tell the person: adding one is a change in the payment provider |
 | `CHK-SHOP-003` | The market has no shipping page or no returns page in its language | Translate the base page into the market's language and put it in the market's folder, then link it from the footer. Tell the person to have the returns text read by someone who knows the country's consumer law |
-| `CHK-IOS-002`, `CHK-IOS-003`, `CHK-IOS-004`, `CHK-AND-001`, `CHK-AND-004`, `CHK-FLT-002`, `CHK-RN-001` | A platform file is broken or not configured | Follow the finding's `fix`. It names the file and the setting |
+| `CHK-IOS-002`, `CHK-IOS-003`, `CHK-IOS-004`, `CHK-AND-001`, `CHK-AND-004`, `CHK-AND-005`, `CHK-FLT-002`, `CHK-RN-001` | A platform file is broken or not configured | Follow the finding's `fix`. It names the file and the setting |
 | `CHK-STORE-LIMITS`, `CHK-STORE-SCREENSHOTS` | A store listing field for the market is missing or too long (App Store: title 30, subtitle 30, keywords 100 characters and 100 bytes. Google Play: title 30, short description 80), or a screenshot set is missing | Add or shorten the field in `fastlane/metadata/<locale>/`. Tell the person which screenshots are missing: do not invent images |
 
 Rules for every fix:

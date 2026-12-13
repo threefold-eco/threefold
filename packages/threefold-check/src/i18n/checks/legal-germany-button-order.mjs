@@ -17,7 +17,6 @@ export const check = {
     }
 
     let foundValidButton = false;
-    let foundAmbiguousButton = false;
     let snippet = null;
     let buttonFile = null;
 
@@ -35,7 +34,6 @@ export const check = {
         snippet = match ? match[0] : "";
         break;
       } else if (ambiguousPatterns.test(content) && (file.includes("checkout") || file.includes("pricing") || file.includes("pay") || file.includes("order"))) {
-        foundAmbiguousButton = true;
         buttonFile = file;
         const match = content.match(ambiguousPatterns);
         snippet = match ? match[0] : "";

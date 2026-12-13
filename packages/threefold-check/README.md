@@ -8,7 +8,7 @@ npx threefold-check . --markets de-DE,ja-JP
 
 ## What it checks
 
-- 31 offline static checks across iOS, Android, Flutter, React Native, Expo, and Next.js
+- 32 offline static checks across iOS, Android, Flutter, React Native, Expo, and Next.js
 - Country checks for a new market: hreflang tags and the localised sitemap of a website, App Store keyword packing across languages, and an online shop's currency, price format, local payment methods, shipping and returns pages
 - A ranked fix list at the end: the highest impact first, each with the line that proves it
 - Missing keys, orphan keys, placeholder mismatches, CLDR plural rules, and hardcoded strings

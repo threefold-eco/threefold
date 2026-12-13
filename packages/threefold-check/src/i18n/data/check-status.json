@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T01:56:17.473Z",
+  "generated_at": "2026-12-03T17:13:48.969Z",
   "benchmark_mode": "offline-seeded",
   "live_repo_adjudication": "pending (network + human review required per docs/open-source.md Gate 1)",
   "min_positives_required": 30,
@@ -142,6 +142,15 @@
       "tn": 30
     },
     "CHK-AND-004": {
+      "status": "production",
+      "offline_seeded": true,
+      "live_adjudicated": false,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30
+    },
+    "CHK-AND-005": {
       "status": "production",
       "offline_seeded": true,
       "live_adjudicated": false,

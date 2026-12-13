@@ -141,13 +141,18 @@ export const check = {
 
           for (const { name } of translatableKeys) {
             if (!targetKeys.has(name) && !parentKeys.has(name)) {
+              const isAppName = name === "app_name";
               findings.push({
                 id: this.id,
-                status: "fail",
+                status: isAppName ? "info" : "fail",
                 file: resolved.file,
                 snippet: `<string name="${name}">...</string>`,
-                message: `String resource "${name}" is missing in ${resolved.file}.`,
-                fix: `Add <string name="${name}">translation</string> to ${resolved.file}.`
+                message: isAppName
+                  ? `Brand string "app_name" is inherited from base strings.xml; add it to ${resolved.file} only if you localise the launcher name.`
+                  : `String resource "${name}" is missing in ${resolved.file}.`,
+                fix: isAppName
+                  ? `Mark <string name="app_name" translatable="false"> in base strings.xml or add a localised launcher name in ${resolved.file}.`
+                  : `Add <string name="${name}">translation</string> to ${resolved.file}.`
               });
             }
           }
@@ -194,13 +199,18 @@ export const check = {
 
           for (const { name } of translatableKeys) {
             if (!parsedTarget.strings.has(name) && !parentKeys.has(name)) {
+              const isAppName = name === "app_name";
               findings.push({
                 id: this.id,
-                status: "fail",
+                status: isAppName ? "info" : "fail",
                 file: targetFile,
                 snippet: `<string name="${name}">...</string>`,
-                message: `String resource "${name}" is missing in ${targetFile}.`,
-                fix: `Add <string name="${name}">translation</string> to ${targetFile}.`
+                message: isAppName
+                  ? `Brand string "app_name" is inherited from base strings.xml; add it to ${targetFile} only if you localise the launcher name.`
+                  : `String resource "${name}" is missing in ${targetFile}.`,
+                fix: isAppName
+                  ? `Mark <string name="app_name" translatable="false"> in base strings.xml or add a localised launcher name in ${targetFile}.`
+                  : `Add <string name="${name}">translation</string> to ${targetFile}.`
               });
             }
           }

@@ -20,7 +20,7 @@ const STOPWORDS = {
   de: ["der", "die", "das", "und", "mit", "für", "dein", "deine", "ist", "zu", "ein", "eine"],
   fr: ["le", "la", "les", "et", "de", "avec", "pour", "votre", "vos", "des", "une", "est"],
   it: ["il", "di", "per", "che", "anche", "non", "sono", "questo", "nella", "tutti", "della", "delle", "dei", "gli", "più", "mia", "mio", "questa", "ho", "hanno", "nel", "alla", "ogni", "molto", "tutto", "ancora", "perché"],
-  nl: ["het", "een", "van", "voor", "met", "op", "zijn", "haar", "naar", "ook", "maar", "bij", "uit", "jouw", "als"],
+  nl: ["het", "een", "van", "voor", "met", "op", "zijn", "haar", "naar", "ook", "maar", "bij", "uit", "jouw", "als", "niet", "deze", "onze", "geen", "wij", "jij", "kunt", "wordt", "heeft"],
   pl: ["nie", "się", "dla", "jak", "jest", "oraz", "jego", "przez", "tylko", "twoja", "twoje", "możesz", "bardzo", "będzie", "aplikacji"],
   sv: ["och", "att", "det", "som", "ett", "på", "är", "för", "med", "till", "inte", "från", "ditt", "dina", "också"],
   tr: ["ve", "bir", "bu", "için", "ile", "çok", "daha", "kadar", "gibi", "olan", "olarak", "her", "veya", "şimdi", "tüm"],
@@ -71,12 +71,14 @@ const SHARED_ES_PT = new Set(["e", "o"]);
 const SHORT_TEXT_WORDS = 30;
 
 /**
- * Stopwords of other languages that are also everyday words of the market's language (BUG-833): Indonesian writes "di" (in, at), "per"
- * and "para" (a plural marker); Vietnamese typed without its marks writes "em" (I, younger sibling) and "con" (child). When the only
- * stopwords a text holds are of these, and none of the market's own, they say nothing against the market's language: "Tips hemat di akhir
- * bulan" in Indonesia is not Italian. The answer is weak evidence (languageEvidence): no stopword of its own backs it.
+ * Stopwords of other languages that are also everyday words of the market's language (BUG-833, issue 160): Indonesian writes "di"
+ * (in, at), "per" and "para" (a plural marker); Vietnamese typed without its marks writes "em" (I, younger sibling) and "con" (child);
+ * Dutch writes "de" (the, shared with es/pt/fr) and "die" (that/those, shared with de). When every stopword hit from other languages
+ * is one of these shared words, they say nothing against the market's language: "Tips hemat di akhir bulan" in Indonesia is not Italian,
+ * and "Ontdek de beste deals" or "Schoenen die lekker zitten" in the Netherlands is not Spanish or German. With no market-own stopword,
+ * the answer stays weak evidence (languageEvidence).
  */
-const SHARED_WITH_MARKET = { id: new Set(["di", "per", "para"]), vi: new Set(["em", "con"]) };
+const SHARED_WITH_MARKET = { id: new Set(["di", "per", "para"]), vi: new Set(["em", "con"]), nl: new Set(["de", "die"]) };
 
 /**
  * Letters only Vietnamese writes among the Latin-script languages threefold detects: ơ, ư and the stacked tone letters of the Latin
@@ -153,7 +155,7 @@ export function detectLanguage(text = "", { prefer = null } = {}) {
   }
   if (best && prefer && best !== prefer && tied.length > 1 && tied.includes(prefer) && !CLOSE_LANGUAGES.some((g) => g.includes(best) && g.includes(prefer))) return prefer;
   const shared = prefer ? SHARED_WITH_MARKET[prefer] : null;
-  if (best && shared && !hits[prefer].length && Object.values(hits).every((found) => found.every((w) => shared.has(w)))) return prefer;
+  if (best && shared && Object.entries(hits).every(([lang, found]) => lang === prefer || found.every((w) => shared.has(w)))) return prefer;
   // BUG-624: short Turkish copy holds no stopword ("Tommy Hilfiger Modellerini Keşfedin!", 9 of 13 sampled ads in Turkey, 1 Dec 2026), so
   // it got no language. Where the caller expects Turkish (the tr market) and no stopword of any language is found, Turkish letters decide
   // it; not with Azerbaijani's ə, and not when an English call to action names a Turkish place ("Discover İstanbul").

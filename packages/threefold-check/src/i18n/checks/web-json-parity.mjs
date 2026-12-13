@@ -1,9 +1,9 @@
 // CHK-WEB-001: Web JSON Key Parity (i18next, next-intl, FormatJS)
-import { genericFallbackStatus, getLocaleCandidates, isWebLocaleJsonFile, normalizeTargetLocale, resolveWebJsonTarget } from "../resolve-target.mjs";
+import { findBaseWebJsonFile, genericFallbackStatus, getLocaleCandidates, isWebLocaleJsonFile, normalizeTargetLocale, resolveWebJsonTarget } from "../resolve-target.mjs";
 
 /** The directory and the name layout of the locale files the project already has: "locales" and "flat", or "public/locales" and "folder". */
 function existingLayout(jsonFiles) {
-  const flat = jsonFiles.find((f) => /^[a-z]{2,3}(?:-[a-z0-9]{2,8})*\.json$/i.test(f.split("/").pop()));
+  const flat = jsonFiles.find((f) => /^[a-z]{2,3}(?:-[a-z0-9]{2,8})*(?:\.default)?\.json$/i.test(f.split("/").pop()));
   if (flat) return { dir: flat.split("/").slice(0, -1).join("/"), folder: false };
   const parts = jsonFiles[0].split("/");
   const at = parts.findIndex((p) => /^[a-z]{2}(?:-[A-Za-z0-9]{2,8})?$/.test(p));
@@ -70,10 +70,7 @@ export const check = {
 
     // Find base dictionary
     const baseLocale = ctx.baseLocale || "en";
-    const baseFile = jsonFiles.find((f) => {
-      const name = f.split("/").pop();
-      return name === `${baseLocale}.json` || name === "en.json" || f.includes(`/${baseLocale}/`) || f.includes("/en/");
-    });
+    const baseFile = findBaseWebJsonFile(jsonFiles, baseLocale);
 
     // With no base dictionary the keys cannot be compared. A file that exists for a target market is not
     // the base: it is that market's own translation, so it is still found, and a market with no file is still missing.
@@ -125,7 +122,7 @@ export const check = {
 
         const targetEntries = deepTraverse(targetJson);
 
-        for (const [key, baseVal] of baseEntries.entries()) {
+        for (const [key] of baseEntries.entries()) {
           if (!targetEntries.has(key)) {
             findings.push({
               id: this.id,
@@ -158,7 +155,7 @@ export const check = {
         if (!targetJson || typeof targetJson !== "object") continue;
         const targetEntries = deepTraverse(targetJson);
 
-        for (const [key, baseVal] of baseEntries.entries()) {
+        for (const [key] of baseEntries.entries()) {
           if (!targetEntries.has(key)) {
             findings.push({
               id: this.id,

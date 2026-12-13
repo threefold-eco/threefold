@@ -36,6 +36,8 @@ const IGNORED_DIRS = new Set([
   ".worktree-preservation"
 ]);
 
+const stripBom = (text) => (text.charCodeAt(0) === 0xfeff ? text.slice(1) : text);
+
 export function isPrimaryManifest(file, name) {
   const parts = file.split("/");
   if (parts.at(-1) !== name) return false;
@@ -144,7 +146,7 @@ export async function createProjectContext(projectDir, { markets = [], baseLocal
   const platforms = detectPlatforms(files);
   for (const file of files.filter((f) => /(^|\/)package\.json$/.test(f))) {
     try {
-      const pkg = JSON.parse(await readFile(join(root, file), "utf8"));
+      const pkg = JSON.parse(stripBom(await readFile(join(root, file), "utf8")));
       if ([...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.devDependencies ?? {})].some((name) => SHOP_DEPENDENCY_RE.test(name)) && !isNonShippedFile(file)) platforms.add("shop");
       if (pkg.dependencies?.["react-native"] || pkg.devDependencies?.["react-native"] || pkg.dependencies?.expo || pkg.devDependencies?.expo) platforms.add("react-native");
     } catch {
@@ -154,7 +156,7 @@ export async function createProjectContext(projectDir, { markets = [], baseLocal
   if (!platforms.has("react-native")) {
     for (const file of files.filter((f) => /(^|\/)app\.json$/.test(f) && !isNonShippedFile(f))) {
       try {
-        const appCfg = JSON.parse(await readFile(join(root, file), "utf8"));
+        const appCfg = JSON.parse(stripBom(await readFile(join(root, file), "utf8")));
         if (appCfg?.expo && typeof appCfg.expo === "object") {
           platforms.add("react-native");
           break;
@@ -179,7 +181,7 @@ export async function createProjectContext(projectDir, { markets = [], baseLocal
         fileCache.set(relPath, null);
         return null;
       }
-      const content = buf.toString("utf8");
+      const content = stripBom(buf.toString("utf8"));
       if (buf.length <= MAX_CACHE_ENTRY_BYTES && fileCacheBytes + buf.length <= MAX_CACHE_BYTES) {
         fileCache.set(relPath, content);
         fileCacheBytes += buf.length;

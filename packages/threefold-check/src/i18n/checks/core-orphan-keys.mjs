@@ -1,6 +1,23 @@
 // CHK-CORE-003: Orphaned keys in target locale dictionaries
 import { arbFileLocale, baseJsonLocale, localeInScope, localeJsonGroup } from "../resolve-target.mjs";
 
+const PLURAL_SUFFIXES = ["zero", "one", "two", "few", "many", "other", "plural"];
+const PLURAL_KEY_RE = /^(.+)_(zero|one|two|few|many|other)$/;
+
+/**
+ * Return true if `key` exists in `baseKeys`, or if `key` is a CLDR plural variant
+ * (`stem_zero|one|two|few|many|other`) whose base stem or any sibling plural form
+ * exists in `baseKeys`.
+ */
+export function hasKeyOrPluralFamily(key, baseKeys) {
+  if (baseKeys.has(key)) return true;
+  const match = PLURAL_KEY_RE.exec(key);
+  if (!match) return false;
+  const stem = match[1];
+  if (baseKeys.has(stem)) return true;
+  return PLURAL_SUFFIXES.some((suffix) => baseKeys.has(`${stem}_${suffix}`));
+}
+
 export const check = {
   id: "CHK-CORE-003",
   name: "Orphaned Keys",
@@ -57,7 +74,7 @@ export const check = {
         if (!targetData || typeof targetData !== "object") continue;
         const targetKeys = flattenKeys(targetData);
         for (const key of targetKeys) {
-          if (!baseKeys.has(key)) {
+          if (!hasKeyOrPluralFamily(key, baseKeys)) {
             findings.push({
               id: this.id,
               status: "warn",
@@ -86,7 +103,7 @@ export const check = {
           if (!targetData) continue;
           for (const key of Object.keys(targetData)) {
             if (key.startsWith("@")) continue;
-            if (!baseKeys.has(key)) {
+            if (!hasKeyOrPluralFamily(key, baseKeys)) {
               findings.push({
                 id: this.id,
                 status: "warn",

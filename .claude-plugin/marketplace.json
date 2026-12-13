@@ -5,13 +5,13 @@
     "email": "info@threefold.eco"
   },
   "metadata": {
-    "description": "Cross-market app intelligence across Brand (storefronts), Organic (creators & social), and Paid (ad libraries) pillars."
+    "description": "threefold helps a business go from 0 to 100 in a new country, in one place."
   },
   "plugins": [
     {
       "name": "threefold",
       "source": "./plugins/claude-code",
-      "description": "Cross-market app intelligence across Brand (storefronts), Organic (creators & social), and Paid (ad libraries) pillars."
+      "description": "threefold helps a business go from 0 to 100 in a new country, in one place."
     }
   ]
 }

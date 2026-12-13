@@ -75,6 +75,80 @@ const MARKET_TO_LOCALE = {
   jm: "en-JM",
   mu: "en-MU",
   tz: "sw-TZ",
+  // Wave-5 chart-lite country codes that do not collide with ISO 639-1 language codes (`cn` is above).
+  bd: "bn-BD",
+  np: "ne-NP",
+  kh: "km-KH",
+  mm: "my-MM",
+  mv: "en-MV",
+  bt: "en-BT",
+  tj: "tg-TJ",
+  tm: "tk-TM",
+  pg: "en-PG",
+  sb: "en-SB",
+  vu: "en-VU",
+  fm: "en-FM",
+  pw: "en-PW",
+  ly: "ar-LY",
+  ye: "ar-YE",
+  me: "sr-ME",
+  xk: "sq-XK",
+  pr: "es-PR",
+  bb: "en-BB",
+  bz: "en-BZ",
+  ag: "en-AG",
+  ai: "en-AI",
+  dm: "en-DM",
+  gy: "en-GY",
+  lc: "en-LC",
+  tc: "en-TC",
+  vc: "en-VC",
+  vg: "en-VG",
+  ao: "pt-AO",
+  bj: "fr-BJ",
+  bw: "en-BW",
+  bf: "fr-BF",
+  cm: "fr-CM",
+  td: "fr-TD",
+  cg: "fr-CG",
+  cd: "fr-CD",
+  ci: "fr-CI",
+  sz: "en-SZ",
+  gm: "en-GM",
+  gw: "pt-GW",
+  lr: "en-LR",
+  mw: "en-MW",
+  mz: "pt-MZ",
+  zm: "en-ZM",
+  zw: "en-ZW",
+  // Wave-5 commercial sub-country language-market splits (`cc-ll` -> BCP-47 `ll-CC`, modeled on `ca-fr` -> `fr-CA`).
+  "us-es": "es-US",
+  "be-fr": "fr-BE",
+  "ch-fr": "fr-CH",
+  "ch-it": "it-CH",
+  "es-ca": "ca-ES",
+  "fi-sv": "sv-FI",
+  "lu-de": "de-LU",
+  "in-hi": "hi-IN",
+  "ae-en": "en-AE",
+  "sa-en": "en-SA",
+  "qa-en": "en-QA",
+  "il-en": "en-IL",
+  "il-ar": "ar-IL",
+  "sg-zh": "zh-SG",
+  "my-en": "en-MY",
+  "my-zh": "zh-MY",
+  "hk-en": "en-HK",
+  "ph-tl": "tl-PH",
+  "id-en": "en-ID",
+  "vn-en": "en-VN",
+  "th-en": "en-TH",
+  "ma-fr": "fr-MA",
+  "dz-fr": "fr-DZ",
+  "tn-fr": "fr-TN",
+  "kz-ru": "ru-KZ",
+  "ua-ru": "ru-UA",
+  "za-af": "af-ZA",
 };
 
 /** Normalize a market code or locale tag to a BCP-47 locale tag: "jp" -> "ja-JP", "br" -> "pt-BR". */
@@ -118,11 +192,60 @@ export function isKnownMarket(market) {
   }
 }
 
+const NAME_TO_LOCALE = {
+  japan: "ja-JP", japanese: "ja-JP",
+  germany: "de-DE", german: "de-DE", deutschland: "de-DE",
+  france: "fr-FR", french: "fr-FR",
+  spain: "es-ES", spanish: "es-ES", espana: "es-ES",
+  mexico: "es-MX", mexican: "es-MX",
+  argentina: "es-AR",
+  colombia: "es-CO",
+  chile: "es-CL",
+  brazil: "pt-BR", brasil: "pt-BR", portuguese: "pt-BR",
+  portugal: "pt-PT",
+  korea: "ko-KR", "south korea": "ko-KR", korean: "ko-KR",
+  italy: "it-IT", italian: "it-IT",
+  netherlands: "nl-NL", holland: "nl-NL", dutch: "nl-NL",
+  poland: "pl-PL", polish: "pl-PL",
+  sweden: "sv-SE", swedish: "sv-SE",
+  denmark: "da-DK", danish: "da-DK",
+  norway: "nb-NO", norwegian: "nb-NO",
+  finland: "fi-FI", finnish: "fi-FI",
+  turkey: "tr-TR", turkiye: "tr-TR", turkish: "tr-TR",
+  "saudi arabia": "ar-SA", saudi: "ar-SA", arabic: "ar-SA",
+  uae: "ar-AE", "united arab emirates": "ar-AE", emirates: "ar-AE",
+  egypt: "ar-EG",
+  israel: "he-IL", hebrew: "he-IL",
+  china: "zh-Hans", chinese: "zh-Hans",
+  taiwan: "zh-TW",
+  "hong kong": "zh-HK",
+  indonesia: "id-ID", indonesian: "id-ID",
+  thailand: "th-TH", thai: "th-TH",
+  vietnam: "vi-VN", vietnamese: "vi-VN",
+  india: "en-IN", hindi: "hi-IN",
+  philippines: "en-PH",
+  "united kingdom": "en-GB", britain: "en-GB", england: "en-GB",
+  "united states": "en-US", usa: "en-US", america: "en-US",
+  australia: "en-AU",
+  canada: "en-CA", quebec: "fr-CA",
+  austria: "de-AT",
+  switzerland: "de-CH",
+  czechia: "cs-CZ", "czech republic": "cs-CZ", czech: "cs-CZ",
+  greece: "el-GR", greek: "el-GR",
+  ukraine: "uk-UA", ukrainian: "uk-UA",
+  russia: "ru-RU", russian: "ru-RU",
+};
+
+function suggestedLocaleForName(market) {
+  const key = String(market ?? "").trim().toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[_-]+/g, " ").replace(/\s+/g, " ");
+  return NAME_TO_LOCALE[key] ?? null;
+}
+
 /** The first market that is not a known locale tag, or null. The message every command prints for it. */
 export function unknownMarketMessage(markets) {
   const bad = markets.find((market) => !isKnownMarket(market));
   if (bad === undefined) return null;
-  const suggestion = isCountryAsLanguageTag(bad) ? suggestedLocaleForCountryTag(bad) : null;
+  const suggestion = (isCountryAsLanguageTag(bad) ? suggestedLocaleForCountryTag(bad) : null) ?? suggestedLocaleForName(bad);
   return suggestion
     ? `"${bad}" is not a market. Did you mean "${suggestion}"? Use a locale tag such as es-MX, de-DE or ja-JP.`
     : `"${bad}" is not a market. Use a locale tag such as es-MX, de-DE or ja-JP.`;
@@ -157,7 +280,7 @@ export function isWebLocaleJsonFile(file) {
   if (["package.json", "package-lock.json", "tsconfig.json", "check-status.json", "locales.json", "languages.json", "manifest.json", "tokenizer.json"].includes(name)) {
     return false;
   }
-  const hasLocaleName = /^[a-z]{2,3}(?:-[a-z0-9]{2,8}|_(?:[a-z]{2}|\d{3}|[a-z]{4}))*\.json$/i.test(name);
+  const hasLocaleName = /^[a-z]{2,3}(?:-[a-z0-9]{2,8}|_(?:[a-z]{2}|\d{3}|[a-z]{4}))*(?:\.default)?\.json$/i.test(name);
   const hasLocaleDir = parts.slice(0, -1).some((seg) => /^[a-z]{2}(?:-[A-Za-z0-9]{2,8})?$/.test(seg));
   return hasLocaleName || hasLocaleDir;
 }
@@ -170,7 +293,7 @@ export function isWebLocaleJsonFile(file) {
  */
 export function localeJsonGroup(file) {
   const parts = file.split("/");
-  const named = /^([a-z]{2}(?:-[A-Za-z0-9]+|_(?:[A-Za-z]{2}|\d{3}|[A-Za-z]{4}))*)\.json$/i.exec(parts.at(-1));
+  const named = /^([a-z]{2}(?:-[A-Za-z0-9]+|_(?:[A-Za-z]{2}|\d{3}|[A-Za-z]{4}))*)(?:\.default)?\.json$/i.exec(parts.at(-1));
   if (named) return { group: parts.slice(0, -1).join("/"), locale: named[1] };
   const idx = parts.slice(0, -1).findLastIndex((seg) => /^[a-z]{2}(?:-[A-Za-z0-9]{2,8})?$/.test(seg) && Boolean(LANGUAGE_NAMES.of(seg.slice(0, 2))));
   if (idx < 0) return null;
@@ -213,8 +336,8 @@ function isSiblingFallback(market, candidate) {
   return tag === "es-mx" && region !== "mx";
 }
 
-// The script a Chinese region writes: a catalogue holds "zh-Hant" for Taiwan, Hong Kong and Macao, "zh-Hans" for the mainland and Singapore.
-const CHINESE_SCRIPT = { TW: "Hant", HK: "Hant", MO: "Hant", CN: "Hans", SG: "Hans" };
+// The script a Chinese region writes: a catalogue holds "zh-Hant" for Taiwan, Hong Kong and Macao, "zh-Hans" for the mainland, Singapore and Malaysia.
+const CHINESE_SCRIPT = { TW: "Hant", HK: "Hant", MO: "Hant", CN: "Hans", SG: "Hans", MY: "Hans" };
 
 /**
  * Return ordered candidate locale tags for a target market: its own tag, the script variant of a Chinese region, the
@@ -250,6 +373,42 @@ export function getLocaleCandidates(market) {
   return Array.from(new Set(candidates));
 }
 
+function baseFlatJsonFile(jsonFiles, baseLocale = "en") {
+  const base = String(baseLocale || "en").toLowerCase().replaceAll("_", "-");
+  const baseUnder = base.replaceAll("-", "_");
+  const baseLang = base.split("-")[0];
+  const flatCandidates = [
+    `${base}.json`,
+    `${baseUnder}.json`,
+    `${base}.default.json`,
+    `${baseUnder}.default.json`,
+    ...(baseLang !== base ? [`${baseLang}.json`, `${baseLang}.default.json`] : []),
+    "en.json",
+    "en.default.json",
+  ];
+  for (const candidate of flatCandidates) {
+    const match = jsonFiles.find((f) => f.split("/").pop().toLowerCase() === candidate);
+    if (match) return match;
+  }
+  return null;
+}
+
+/**
+ * Locate the base-locale dictionary file across flat (`en.json`, Shopify `en.default.json`) and folder (`/<locale>/`) layouts.
+ */
+export function findBaseWebJsonFile(jsonFiles, baseLocale = "en") {
+  const flat = baseFlatJsonFile(jsonFiles, baseLocale);
+  if (flat) return flat;
+  const base = String(baseLocale || "en").toLowerCase().replaceAll("_", "-");
+  const baseUnder = base.replaceAll("-", "_");
+  const baseLang = base.split("-")[0];
+  for (const seg of [...new Set([base, baseUnder, baseLang, "en"])]) {
+    const match = jsonFiles.find((f) => f.toLowerCase().includes(`/${seg}/`));
+    if (match) return match;
+  }
+  return null;
+}
+
 /**
  * Resolve web JSON resource file for a target market given the detected project layout.
  */
@@ -260,12 +419,9 @@ export function resolveWebJsonTarget(ctx, market) {
   if (jsonFiles.length === 0) return null;
 
   // Detect base layout
-  // 1. Flat layout: e.g. src/locales/en.json or locales/en.json or messages/en.json or langs/en.json
+  // 1. Flat layout: e.g. src/locales/en.json, locales/en.default.json (Shopify), messages/en.json or langs/en.json
   const baseLocale = ctx.baseLocale || "en";
-  const flatBase = jsonFiles.find((f) => {
-    const filename = f.split("/").pop();
-    return filename === `${baseLocale}.json` || filename === "en.json";
-  });
+  const flatBase = baseFlatJsonFile(jsonFiles, baseLocale);
 
   const normalized = normalizeTargetLocale(market);
   const candidates = getLocaleCandidates(market);
@@ -277,14 +433,18 @@ export function resolveWebJsonTarget(ctx, market) {
     const expectedPaths = candidates.map((c) => (dir ? `${dir}/${c}.json` : `${c}.json`));
 
     for (const c of candidates) {
-      const dashName = `${c.toLowerCase()}.json`;
-      const underName = `${c.toLowerCase().replace(/-/g, "_")}.json`;
+      const dashBase = c.toLowerCase();
+      const underBase = dashBase.replace(/-/g, "_");
+      const dashName = `${dashBase}.json`;
+      const underName = `${underBase}.json`;
+      const dashDefault = `${dashBase}.default.json`;
+      const underDefault = `${underBase}.default.json`;
       const matchFile = jsonFiles.find((f) => {
         const parts = f.split("/");
         const fname = parts.pop();
         const fdir = parts.join("/");
         const lower = fname.toLowerCase();
-        return fdir === dir && (lower === dashName || lower === underName);
+        return fdir === dir && (lower === dashName || lower === underName || lower === dashDefault || lower === underDefault);
       });
 
       if (matchFile) {
